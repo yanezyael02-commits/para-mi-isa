@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para mi niña 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: pink;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #b3005e;
+      margin-bottom: 30px;
+      font-size: 32px;
+    }
+
+    #mensaje {
+      font-size: 28px;
+      color: #b3005e;
+      margin-top: 20px;
+      display: none;
+    }
+
+    #monito {
+      display: none;
+      margin-top: 20px;
+    }
+
+    #monito img {
+      width: 220px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #si {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    #no {
+      background-color: #ccc;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      animation: float 4s linear forwards;
+    }
+
+    @keyframes float {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-200px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>mi niña ¿quieres ser mi 14 de febrero por muchos años?</h1>
+
+    <button id="si">Sí 💖</button>
+    <button id="no">No</button>
+
+    <div id="mensaje">💘 Sabía que dirías que sí, mi niña 💘</div>
+
+    <div id="monito">
+      <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Monito sonriendo">
+    </div>
+  </div>
+
+  <audio id="music" loop>
+    <source src="mai.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const siBtn = document.getElementById("si");
+    const music = document.getElementById("music");
+    const mensaje = document.getElementById("mensaje");
+    const monito = document.getElementById("monito");
+
+    noBtn.addEventListener("mouseenter", () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 120);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transform = "scale(0.6)";
+    });
+
+    siBtn.addEventListener("click", () => {
+      mensaje.style.display = "block";
+      monito.style.display = "block";
+      music.play();
+      setInterval(createHeart, 300);
+
+      setTimeout(() => {
+        window.location.href = "sorpresa.html";
+      }, 6000);
+    });
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "0px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+  </script>
+
+</body>
+</html>
